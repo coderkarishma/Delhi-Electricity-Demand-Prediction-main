@@ -1,0 +1,16 @@
+[build]
+  publish = "FRONTEND/dist"
+  command = "cd FRONTEND && npm install && npm run build"
+
+[build.environment]
+  NODE_VERSION = "18"
+  SECRETS_SCAN_ENABLED = "false"
+  
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[context.production.environment]
+  VITE_API_BASE_URL = "https://delhi-electricity-demand-backend.onrender.com"
